@@ -34,14 +34,10 @@ In **Shortcuts → +** (new shortcut), add these actions in order:
    - _Get_ Value for `actions` _in_ **Contents of URL** → a list.
 
 6. **Repeat with Each** (item = the actions list from step 5). Inside the loop:
-   - **Get Dictionary Value** → `type` in **Repeat Item**.
-   - **If** `type` **is** `open_maps`:
-     - **Get Dictionary Value** → `destination` in **Repeat Item**.
-     - **Text**: `http://maps.apple.com/?daddr=` then the `destination` variable.
-     - **Open URLs**: that Text. _(Or use **URL Encode** on the destination first for addresses with spaces.)_
-   - **Otherwise If** `type` **is** `open_url`:
-     - **Get Dictionary Value** → `url` in **Repeat Item**.
-     - **Open URLs**: that url.
+   - **Get Dictionary Value** → `url` in **Repeat Item**.
+   - **Open URLs** → that `url`.
+
+   Every action carries a ready-to-open `url` (maps links are pre-built server-side), so there's nothing to construct, branch on, or URL-encode on the device.
 
 7. Name the shortcut something Siri-friendly like **"Ask Simon"** (the name *is* the Siri phrase).
 
@@ -54,5 +50,4 @@ In **Shortcuts → +** (new shortcut), add these actions in order:
 
 - **Speaking while locked works.** **Opening an app (Maps) while the phone is _locked_ requires a Face ID glance** — iOS won't foreground an app from the lock screen without auth. Unlocked → it just opens.
 - For a **back-and-forth conversation**, wrap steps 1–6 in a **Repeat** and exit when the dictation is empty or you say "stop".
-- If addresses with spaces don't open, add a **URL Encode** action on `destination` before building the maps URL.
-- Prefer Google Maps? Use `comgooglemaps://?daddr=<destination>` (falls back to `https://www.google.com/maps/dir/?api=1&destination=<destination>`).
+- Maps links are returned ready-to-open as Google Maps directions URLs (encoded server-side). Opening one launches the Google Maps app if installed, otherwise Google Maps in the browser.

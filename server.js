@@ -66,6 +66,20 @@ const extractJson = (text) => {
   return null;
 };
 
+const mapsUrl = (destination) =>
+  "https://www.google.com/maps/dir/?api=1&destination=" +
+  encodeURIComponent(destination) +
+  "&travelmode=driving";
+
+// Attach a ready-to-open Google Maps link to open_maps actions, so the client
+// just opens `url` (no geocoding or URL-building on the device).
+const enrichActions = (actions) =>
+  (Array.isArray(actions) ? actions : []).map((a) =>
+    a && a.type === "open_maps" && a.destination && !a.url
+      ? { ...a, url: mapsUrl(a.destination) }
+      : a,
+  );
+
 const askLLM = async (text) => {
   const res = await fetch(`${LLM_BASE_URL}/chat/completions`, {
     method: "POST",
@@ -87,7 +101,7 @@ const askLLM = async (text) => {
   const content = data?.choices?.[0]?.message?.content ?? "";
   const parsed = extractJson(content);
   if (parsed && typeof parsed.speak === "string")
-    return { speak: parsed.speak, actions: Array.isArray(parsed.actions) ? parsed.actions : [] };
+    return { speak: parsed.speak, actions: enrichActions(parsed.actions) };
   return { speak: content.trim() || "Sorry, I didn't catch that.", actions: [] };
 };
 

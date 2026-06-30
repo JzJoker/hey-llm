@@ -25,15 +25,19 @@ Content-Type: application/json
 ```json
 {
   "speak": "Opening directions to the Golden Gate Bridge.",
-  "actions": [ { "type": "open_maps", "destination": "Golden Gate Bridge" } ]
+  "actions": [ {
+    "type": "open_maps",
+    "destination": "Golden Gate Bridge",
+    "url": "https://www.google.com/maps/dir/?api=1&destination=Golden%20Gate%20Bridge&travelmode=driving"
+  } ]
 }
 ```
 
-`speak` is read aloud. `actions` (zero or more) are performed by the Shortcut:
+`speak` is read aloud. `actions` (zero or more) are performed by the Shortcut — **every action carries a `url` to open**, so the client never builds URLs:
 
 | Action | Fields | Effect |
 |---|---|---|
-| `open_maps` | `destination` | Opens Maps with directions to the place/address |
+| `open_maps` | `destination`, `url` | Opens directions; `url` is a ready Google Maps link |
 | `open_url` | `url` | Opens the URL |
 
 `GET /health` → `{ "ok": true }`.

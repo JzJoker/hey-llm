@@ -1,0 +1,13 @@
+{
+  "name": "hey-llm",
+  "version": "0.1.0",
+  "description": "Turn any OpenAI-compatible LLM into a hands-free iOS voice assistant via a Shortcut.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js"
+  }
+}

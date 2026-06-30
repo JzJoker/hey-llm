@@ -1,0 +1,11 @@
+name: hey-llm
+
+services:
+  hey-llm:
+    build: .
+    image: hey-llm:local
+    container_name: hey-llm
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "8787:8787"
